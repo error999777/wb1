@@ -29,50 +29,11 @@ body {
   text-align: center;
 }
 
-.item1 { background: #ff6b6b; }
-.item2 { background: #ffd93d; }
-.item3 { background: #6bcb77; }
 .item4 { grid-area: footer; background: #4d96ff; }
 .item5 { grid-area: large; background: #ffb6b9; }
 .item6 { grid-area: wide; background: #a1e8af; }
 .item7 { grid-area: full; background: #ffe156; }
 .item8 { grid-area: lower; background: #ff9f1c; }
-
-details {
-  margin-top: 16px;
-}
-
-summary {
-  cursor: pointer;
-  list-style: none;
-  width: fit-content;
-  padding: 4px 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-summary::-webkit-details-marker {
-  display: none;
-}
-
-.hide-blocks, details[open] .show-blocks {
-  display: none;
-}
-
-details[open] .hide-blocks {
-  display: inline;
-}
-
-.extra-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 7px;
-  margin-top: 8px;
-}
-
-.extra-grid .grid-item {
-  min-height: 42px;
-}
 
 #questions {
   margin-top: 32px;
