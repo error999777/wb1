@@ -79,6 +79,11 @@ details[open] .hide-blocks {
   line-height: 1.5;
 }
 
+#questions h1 {
+  margin-block: .83em;
+  font-size: 1.5em;
+}
+
 @media (min-width: 600px) {
   .grid-container {
     grid-template-rows: repeat(4, minmax(98px, auto)) minmax(44px, auto);

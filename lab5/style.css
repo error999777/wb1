@@ -3,11 +3,6 @@ body {
   padding: 16px 12px 115px;
 }
 
-header {
-  max-width: 660px;
-  margin: 0 auto;
-}
-
 .demo {
   position: relative;
   width: 300px;
@@ -118,8 +113,15 @@ header {
   background: orange;
 }
 
-@media (max-width: 840px) {
-  header { padding-right: 78px; }
+#questions {
+  max-width: 660px;
+  margin: 32px auto 0;
+  line-height: 1.5;
+}
+
+#questions h1 {
+  margin-block: .83em;
+  font-size: 1.5em;
 }
 
 @media (max-width: 360px) {
