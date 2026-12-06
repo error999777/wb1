@@ -3,15 +3,9 @@ body {
   padding: 16px 12px 115px;
 }
 
-header, #questions {
+header {
   max-width: 660px;
   margin: 0 auto;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
 }
 
 .demo {
@@ -122,11 +116,6 @@ nav {
   width: 100px;
   height: 100px;
   background: orange;
-}
-
-#questions {
-  line-height: 1.5;
-  scroll-margin-top: 96px;
 }
 
 @media (max-width: 840px) {

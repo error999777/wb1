@@ -4,15 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Лабораторная работа №6. Вёрстка Grid</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header>
-    <nav aria-label="Навигация по работе">
-      <a href="../">Все лабораторные</a>
-      <a href="#questions">Контрольные вопросы</a>
-      <a href="../lab3/card.html#technologies">Технологии в визитке</a>
-    </nav>
     <h1>Лабораторная работа №6</h1>
   </header>
 
@@ -27,7 +22,7 @@
     </div>
 
     <details>
-      <summary>Остальные блоки из шаблона</summary>
+      <summary><span class="show-blocks">Показать</span><span class="hide-blocks">Скрыть</span> остальные блоки из шаблона</summary>
       <div class="extra-grid">
         <div class="grid-item item1">Заголовок</div>
         <div class="grid-item item2">Боковая панель</div>
@@ -43,9 +38,8 @@
         <li><p>Функция <code>repeat()</code> с <code>auto-fit</code> или <code>auto-fill</code> подбирает число дорожек. В <code>minmax(160px, 1fr)</code> первое значение задаёт минимальную ширину, а второе позволяет столбцу растянуться.</p></li>
         <li><p><code>gap</code> задаёт промежутки между элементами. Можно задать их по отдельности с помощью <code>row-gap</code> и <code>column-gap</code>.</p></li>
         <li><p><code>grid-column: span 2</code> растягивает элемент на два столбца, а <code>grid-row: span 2</code> на две строки. Ещё можно указать номера линий, например <code>grid-column: 1 / 4</code>.</p></li>
-        <li><p>В <a href="https://web.dev/articles/one-line-layouts#07_ram_repeat_auto_minmax_grid-template-columnsauto-fit_minmaxbase_1fr">примере на web.dev</a> цветные карточки перестраиваются при изменении ширины окна. Когда места мало, часть карточек уходит на следующую строку.</p></li>
+        <li><p>В примере на web.dev цветные карточки перестраиваются при изменении ширины окна. Когда места мало, часть карточек уходит на следующую строку.</p></li>
       </ol>
-      <p><a href="https://cssgridgarden.com/#ru">Потренироваться в Grid Garden</a></p>
     </section>
   </main>
 </body>
