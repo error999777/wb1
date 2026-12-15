@@ -6,10 +6,8 @@
   <meta name="description" content="Тимофей Ковалёв, программист 1С. Конфигурации, отчёты и документы.">
   <meta name="theme-color" content="#120f18">
   <title>Тимофей Ковалёв | Программист 1С</title>
-  <link rel="stylesheet" href="card.css?v=8">
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"
-    integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
-  <script src="card.js?v=5" defer></script>
+  <link rel="stylesheet" href="card.css?v=9">
+  <script src="card.js?v=6" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -25,7 +23,7 @@
   <main id="main" tabindex="-1">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="intro">
-        <h1 id="hero-title">Тимофей<br>Ковалёв</h1>
+        <h1 id="hero-title"><span>Тимофей</span> <span>Ковалёв</span></h1>
         <p class="role">Программист 1С</p>
         <p class="intro-copy">Настраиваю конфигурации, собираю отчёты и автоматизирую работу с документами в 1С:Предприятии.</p>
         <div class="hero-actions">
@@ -35,22 +33,10 @@
       </div>
 
       <figure class="stage">
-        <div class="set">
-          <div class="stageword" aria-hidden="true">1С</div>
-          <div class="floor" aria-hidden="true"></div>
-          <img class="portrait-poster" src="assets/portrait.webp" width="1086" height="1448"
-            alt="Тимофей Ковалёв в чёрном костюме" fetchpriority="high">
-          <model-viewer class="portrait-model" src="assets/portrait.glb?v=2"
-            alt="Объёмный портрет Тимофея Ковалёва" aria-describedby="portrait-hint"
-            camera-controls disable-pan disable-tap disable-zoom touch-action="pan-y"
-            camera-orbit="0deg 90deg auto" min-camera-orbit="auto 90deg auto" max-camera-orbit="auto 90deg auto"
-            interaction-prompt="none" loading="eager">
-          </model-viewer>
-        </div>
-        <figcaption class="portrait-controls" hidden>
-          <span id="portrait-hint">Перетащи портрет, чтобы повернуть</span>
-          <button type="button" class="portrait-reset">Вернуть вид спереди</button>
-        </figcaption>
+        <div class="stageword" aria-hidden="true">1С</div>
+        <div class="floor" aria-hidden="true"></div>
+        <img class="portrait" src="assets/portrait.webp" width="1086" height="1448"
+          alt="Тимофей Ковалёв в чёрном костюме" fetchpriority="high">
       </figure>
     </section>
 

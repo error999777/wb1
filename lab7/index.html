@@ -4,13 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Лабораторная работа №7. Простые скрипты. Вариант 9</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <style>
+    body {
+      max-width: 820px;
+      margin: 16px auto 48px;
+      padding: 0 12px;
+      line-height: 1.5;
+    }
+
+    ol {
+      padding-left: 26px;
+    }
+
+    li + li {
+      margin-top: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    p {
+      margin: 5px 0;
+    }
+
+    code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      max-width: 100%;
+      min-height: 32px;
+      font: inherit;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
   <main>
     <h1>Вариант 9</h1>
-    <ol class="tasks">
+    <ol>
       <li>
         <h2>Проверка на отрицательное число</h2>
         <p><code>isNegative(-4)</code> возвращает <code id="negative-result"></code>.</p>
@@ -44,20 +79,60 @@
       </li>
     </ol>
 
-    <section>
-      <h2>Контрольные вопросы</h2>
-      <ol>
-        <li><p><code>Number.isInteger(num)</code> проверяет, является ли значение целым числом. Например, для <code>5</code> будет <code>true</code>, а для <code>5.2</code> будет <code>false</code>.</p></li>
-        <li><p>У <code>slice</code> второй аргумент задаёт позицию конца, которая не входит в подстроку. Чтобы взять заданное число символов, прибавляю длину к начальной позиции.</p>
-          <pre><code>function getPart(str, start, length) {
-  return str.slice(start, start + length);
-}
-getPart("JavaScript", 4, 6); // "Script"</code></pre></li>
-        <li><p>XOR даёт <code>true</code>, когда только одно из двух значений истинно. Для двух булевых значений достаточно сравнить их через <code>a !== b</code>.</p></li>
-        <li><p><code>key in obj</code> ищет свойство в объекте и его прототипах. <code>obj.hasOwnProperty(key)</code> проверяет только собственное свойство. Для такой же проверки можно использовать <code>Object.hasOwn(obj, key)</code>.</p></li>
-        <li><p><code>forEach</code> выполняет действие для каждого элемента и возвращает <code>undefined</code>. Например, <code>[1, 2].forEach(n =&gt; console.log(n))</code> выводит оба числа. <code>map</code> собирает результаты в новый массив. Например, <code>[1, 2].map(n =&gt; n * 2)</code> вернёт <code>[2, 4]</code>.</p></li>
-      </ol>
-    </section>
   </main>
+
+  <script>
+    function isNegative(num) {
+      return num < 0;
+    }
+
+    function trimSpaces(str) {
+      return str.trim();
+    }
+
+    function andNot(a, b) {
+      return a && !b;
+    }
+
+    function isValueEqual(obj, key, value) {
+      return Object.hasOwn(obj, key) && obj[key] === value;
+    }
+
+    function contains(array, element) {
+      return array.includes(element);
+    }
+
+    function logEven(array) {
+      array.forEach(function (number) {
+        if (number % 2 === 0) {
+          console.log(number);
+        }
+      });
+    }
+
+    function squareNumbers(array) {
+      return array.map(function (number) {
+        return number * number;
+      });
+    }
+
+    function showResult(id, result) {
+      document.getElementById(id).textContent = JSON.stringify(result);
+    }
+
+    showResult('negative-result', isNegative(-4));
+    showResult('trim-result', trimSpaces('  Привет  '));
+    showResult('and-not-result', andNot(true, false));
+    showResult('property-result', isValueEqual({ age: 19 }, 'age', 19));
+    showResult('contains-result', contains([2, 4, 6], 4));
+    showResult('squares-result', squareNumbers([-2, 0, 3]));
+
+    const logButton = document.getElementById('log-even');
+    logButton.addEventListener('click', function () {
+      logEven([1, 2, 3, 4, 5, 0, -2]);
+      document.getElementById('console-status').textContent = 'Чётные числа выведены в консоль.';
+    });
+    logButton.hidden = false;
+  </script>
 </body>
 </html>
