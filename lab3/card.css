@@ -173,6 +173,7 @@ h1 {
 .text-link:hover, .achievement-list a:hover, .inline:hover { color: var(--paper); }
 
 .stage {
+  container-type: inline-size;
   overflow: clip;
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -521,6 +522,8 @@ details[open] .disclosure-mark::after { display: none; }
 
 @media (max-width: 860px) {
   .technology-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .achievement-list { flex-wrap: wrap; }
+  .achievement-list article { flex-basis: 38%; }
 }
 
 @media (max-width: 740px) {
@@ -528,7 +531,14 @@ details[open] .disclosure-mark::after { display: none; }
   .hero { gap: 24px; }
   .hero h1 { font-size: clamp(2.85rem, 1.75rem + 6vw, 4.75rem); }
   .set { height: clamp(280px, 85vw, 520px); }
-  .achievement-list { flex-direction: column; }
+}
+
+@media (max-width: 600px) {
+  .achievement-list article { flex-basis: 100%; }
+}
+
+@container (max-width: 440px) {
+  .portrait-controls:not([hidden]) { flex-direction: column; align-items: stretch; text-align: center; }
 }
 
 @media (max-width: 530px) {

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лабораторная работа №7. Простые скрипты. Вариант 9</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Вариант 9</h1>
+    <ol class="tasks">
+      <li>
+        <h2>Проверка на отрицательное число</h2>
+        <p><code>isNegative(-4)</code> возвращает <code id="negative-result"></code>.</p>
+      </li>
+      <li>
+        <h2>Удаление пробелов по краям строки</h2>
+        <p><code>trimSpaces("  Привет  ")</code> возвращает <code id="trim-result"></code>.</p>
+      </li>
+      <li>
+        <h2>Логическое «И НЕ»</h2>
+        <p><code>andNot(true, false)</code> возвращает <code id="and-not-result"></code>.</p>
+        <p>Результат <code>true</code>, если первое значение истинно, а второе ложно.</p>
+      </li>
+      <li>
+        <h2>Проверка значения свойства</h2>
+        <p><code>isValueEqual({ age: 19 }, "age", 19)</code> возвращает <code id="property-result"></code>.</p>
+      </li>
+      <li>
+        <h2>Поиск элемента в массиве</h2>
+        <p><code>contains([2, 4, 6], 4)</code> возвращает <code id="contains-result"></code>.</p>
+      </li>
+      <li>
+        <h2>Чётные числа через <code>forEach</code></h2>
+        <p><code>logEven([1, 2, 3, 4, 5, 0, -2])</code></p>
+        <button id="log-even" type="button" hidden>Вывести чётные числа в консоль</button>
+        <p id="console-status" role="status"></p>
+      </li>
+      <li>
+        <h2>Квадраты чисел через <code>map</code></h2>
+        <p><code>squareNumbers([-2, 0, 3])</code> возвращает <code id="squares-result"></code>.</p>
+      </li>
+    </ol>
+
+    <section>
+      <h2>Контрольные вопросы</h2>
+      <ol>
+        <li><p><code>Number.isInteger(num)</code> проверяет, является ли значение целым числом. Например, для <code>5</code> будет <code>true</code>, а для <code>5.2</code> будет <code>false</code>.</p></li>
+        <li><p>У <code>slice</code> второй аргумент задаёт позицию конца, которая не входит в подстроку. Чтобы взять заданное число символов, прибавляю длину к начальной позиции.</p>
+          <pre><code>function getPart(str, start, length) {
+  return str.slice(start, start + length);
+}
+getPart("JavaScript", 4, 6); // "Script"</code></pre></li>
+        <li><p>XOR даёт <code>true</code>, когда только одно из двух значений истинно. Для двух булевых значений достаточно сравнить их через <code>a !== b</code>.</p></li>
+        <li><p><code>key in obj</code> ищет свойство в объекте и его прототипах. <code>obj.hasOwnProperty(key)</code> проверяет только собственное свойство. Для такой же проверки можно использовать <code>Object.hasOwn(obj, key)</code>.</p></li>
+        <li><p><code>forEach</code> выполняет действие для каждого элемента и возвращает <code>undefined</code>. Например, <code>[1, 2].forEach(n =&gt; console.log(n))</code> выводит оба числа. <code>map</code> собирает результаты в новый массив. Например, <code>[1, 2].map(n =&gt; n * 2)</code> вернёт <code>[2, 4]</code>.</p></li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
