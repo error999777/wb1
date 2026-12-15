@@ -1,12 +1,30 @@
-const orbit = document.querySelector('.orbit');
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < 0.5) return;
-    orbit.classList.add('spinning');
-    observer.disconnect();
-  }, { threshold: 0.5 });
-  observer.observe(orbit);
-}
+const ticker = document.querySelector('.ticker');
+const tickerGroup = ticker.querySelector('.ticker-group');
+const tickerRepeat = tickerGroup.querySelector('.ticker-list').cloneNode(true);
+tickerRepeat.classList.add('ticker-copy');
+tickerRepeat.setAttribute('aria-hidden', 'true');
+tickerGroup.append(tickerRepeat);
+
+const secondGroup = tickerGroup.cloneNode(true);
+secondGroup.classList.add('ticker-copy');
+secondGroup.setAttribute('aria-hidden', 'true');
+tickerGroup.after(secondGroup);
+
+const tickerPause = ticker.querySelector('.ticker-pause');
+tickerPause.addEventListener('click', () => {
+  const paused = ticker.classList.toggle('is-paused');
+  tickerPause.setAttribute('aria-pressed', String(paused));
+  tickerPause.title = paused ? 'Продолжить прокрутку' : 'Пауза ленты';
+});
+ticker.classList.add('is-ready');
+
+const scene = document.getElementById('document-scene');
+const sceneToggle = document.querySelector('.scene-toggle');
+sceneToggle.addEventListener('click', () => {
+  const expanded = scene.classList.toggle('is-expanded');
+  sceneToggle.setAttribute('aria-pressed', String(expanded));
+});
+sceneToggle.parentElement.hidden = false;
 
 const invoice = document.querySelector('.invoice');
 const quantity = invoice.elements.quantity;

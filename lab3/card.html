@@ -6,18 +6,21 @@
   <meta name="description" content="Тимофей Ковалёв, программист 1С. Конфигурации, отчёты и документы.">
   <meta name="theme-color" content="#120f18">
   <title>Тимофей Ковалёв | Программист 1С</title>
-  <link rel="stylesheet" href="card.css?v=9">
-  <script src="card.js?v=6" defer></script>
+  <link rel="stylesheet" href="card.css?v=10">
+  <script src="navigation.js?v=1" defer></script>
+  <script src="card.js?v=7" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
-  <header class="bar shell">
-    <a class="monogram" href="#top" aria-label="К началу страницы">ТК</a>
-    <nav aria-label="Визитка">
-      <a href="card.html" aria-current="page">Главная</a>
-      <a href="projects.html">Проекты</a>
-      <a href="about.html">Обо мне</a>
-    </nav>
+  <header class="site-header">
+    <div class="bar shell">
+      <a class="monogram" href="#top" aria-label="К началу страницы">ТК</a>
+      <nav aria-label="Визитка">
+        <a href="card.html" aria-current="page">Главная</a>
+        <a href="projects.html">Проекты</a>
+        <a href="about.html">Обо мне</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
@@ -40,22 +43,58 @@
       </figure>
     </section>
 
+    <div class="ticker">
+      <div class="ticker-window">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <ul class="ticker-list" role="list">
+              <li>1С:Предприятие</li>
+              <li>Отчёты</li>
+              <li>Формы</li>
+              <li>Автоматизация документов</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <button class="ticker-pause" type="button" aria-label="Пауза ленты" aria-pressed="false" title="Пауза ленты"></button>
+    </div>
+
     <section class="section shell achievements" id="achievements" aria-labelledby="achievements-title">
       <h2 id="achievements-title">Мои достижения</h2>
       <div class="achievement-list">
         <article>
           <h3>Отчёт по продажам</h3>
           <p>Сделал таблицу с фильтрами. При выборе категории сумма считается по оставшимся строкам.</p>
-          <a href="projects.html">Посмотреть отчёт</a>
+          <div class="project-preview" aria-hidden="true">
+            <div class="preview-top"><span>Категория</span><strong class="preview-value">Техника</strong></div>
+            <div class="preview-rows">
+              <div><span>Сканер</span><span>4 800 ₽</span></div>
+              <div><span>Принтер</span><span>7 200 ₽</span></div>
+            </div>
+            <div class="preview-total"><span>Итого</span><strong>12 000 ₽</strong></div>
+          </div>
+          <a href="projects.html?category=equipment">Посмотреть отчёт</a>
         </article>
         <article>
           <h3>Расчёт суммы документа</h3>
           <p>Сделал форму, которая считает итог по количеству и цене за единицу.</p>
+          <div class="project-preview preview-calculation" aria-hidden="true">
+            <div class="preview-fields">
+              <div><span>Количество</span><strong class="preview-value">3</strong></div>
+              <div><span>Цена за единицу</span><strong class="preview-value">1 250 ₽</strong></div>
+            </div>
+            <div class="preview-total"><span>Сумма</span><strong>3 750 ₽</strong></div>
+          </div>
           <a href="#example-title">Попробовать расчёт</a>
         </article>
         <article>
           <h3>Публикация работ</h3>
           <p>Собрал лабораторные на одной странице и опубликовал их на GitHub Pages.</p>
+          <div class="project-preview preview-labs" aria-hidden="true">
+            <div><strong>№5</strong><span>Вёрстка Flexbox</span></div>
+            <div><strong>№6</strong><span>Вёрстка Grid</span></div>
+            <div><strong>№7</strong><span>Простые скрипты</span></div>
+          </div>
           <a href="../">Посмотреть работы</a>
         </article>
       </div>
@@ -110,14 +149,39 @@
     </section>
 
     <section class="section work shell" id="work" aria-labelledby="work-title">
-      <div class="work-heading">
-        <h2 id="work-title">Что я делаю в 1С</h2>
-        <div class="orbit" aria-hidden="true">
-          <span class="ring outer"></span>
-          <span class="ring inner"></span>
-          <span class="core">1С</span>
+      <h2 id="work-title">Что я делаю в 1С</h2>
+      <section class="workflow" aria-labelledby="workflow-title">
+        <div class="workflow-copy">
+          <h3 id="workflow-title">Как обрабатывается документ</h3>
+          <ol class="workflow-steps">
+            <li><strong>Документ</strong><span>Заполняю позиции, количество и цены.</span></li>
+            <li><strong>Проверка</strong><span>Проверяю поля и пересчитываю сумму.</span></li>
+            <li><strong>Отчёт</strong><span>Собираю проверенные данные и вывожу итог.</span></li>
+          </ol>
         </div>
-      </div>
+        <figure class="scene-demo">
+          <div class="document-scene" id="document-scene" aria-hidden="true">
+            <div class="scene-stack">
+              <div class="scene-sheet sheet-report">
+                <strong>Отчёт</strong>
+                <div class="sheet-bars"><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="scene-sheet sheet-check">
+                <strong>Проверка</strong>
+                <div class="sheet-checks"><span></span><span></span><span></span></div>
+              </div>
+              <div class="scene-sheet sheet-document">
+                <strong>Документ</strong>
+                <div class="sheet-lines"><span></span><span></span><span></span></div>
+                <span class="sheet-sum">3 750 ₽</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="scene-caption" hidden>
+            <button class="scene-toggle" type="button" aria-pressed="false" aria-controls="document-scene">Разложить в 3D</button>
+          </figcaption>
+        </figure>
+      </section>
       <div class="workbody">
         <div class="areas">
           <article>
