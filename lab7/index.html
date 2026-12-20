@@ -14,11 +14,7 @@
 
     h1 { font-size: 1.7rem; margin-bottom: 12px; }
 
-    section {
-      margin-top: 24px;
-      padding-top: 12px;
-      border-top: 1px solid #ddd;
-    }
+    section + section { margin-top: 32px; }
 
     h2 { margin: 0 0 14px; font-size: 1.4rem; }
     h3 { margin: 0; font-size: 1.1rem; }
@@ -31,23 +27,18 @@
       overflow-wrap: anywhere;
     }
 
-    select, button {
+    button {
       max-width: 100%;
       min-height: 32px;
       font: inherit;
       cursor: pointer;
     }
 
-    select { margin-left: 8px; }
   </style>
 </head>
 <body>
   <main>
     <h1>Лабораторная работа №7</h1>
-    <label for="variant-select">Вариант</label>
-    <select id="variant-select" autocomplete="off">
-      <option value="all">Все варианты</option>
-    </select>
     <div id="variants"></div>
     <noscript>Включите JavaScript для просмотра решений.</noscript>
   </main>
@@ -305,7 +296,6 @@
       [1, 1, 2, 4, 4, 3, 1]
     ];
 
-    const variantSelect = document.getElementById('variant-select');
     const container = document.getElementById('variants');
 
     function showTask(task, list) {
@@ -353,13 +343,7 @@
 
     variants.forEach(function (numbers, index) {
       const number = index + 1;
-      const option = document.createElement('option');
-      option.value = number;
-      option.textContent = 'Вариант №' + number;
-      variantSelect.append(option);
-
       const section = document.createElement('section');
-      section.dataset.variant = number;
       const heading = document.createElement('h2');
       heading.textContent = 'Вариант №' + number;
       const list = document.createElement('ol');
@@ -372,11 +356,6 @@
       container.append(section);
     });
 
-    variantSelect.addEventListener('change', function () {
-      for (const section of container.children) {
-        section.hidden = variantSelect.value !== 'all' && section.dataset.variant !== variantSelect.value;
-      }
-    });
   </script>
 </body>
 </html>
