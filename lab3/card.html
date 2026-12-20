@@ -6,8 +6,8 @@
   <meta name="description" content="Тимофей Ковалёв, программист 1С. Конфигурации, отчёты и документы.">
   <meta name="theme-color" content="#120f18">
   <title>Тимофей Ковалёв | Программист 1С</title>
-  <link rel="stylesheet" href="card.css?v=11">
-  <script src="navigation.js?v=1" defer></script>
+  <link rel="stylesheet" href="card.css?v=12">
+  <script src="navigation.js?v=2" defer></script>
   <script src="card.js?v=8" defer></script>
 </head>
 <body id="top">
@@ -15,8 +15,14 @@
   <header class="site-header">
     <div class="bar shell">
       <a class="monogram" href="#top" aria-label="К началу страницы">ТК</a>
-      <nav aria-label="Визитка">
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
+        <span class="menu-icon" aria-hidden="true"></span> Меню
+      </button>
+      <nav id="site-nav" aria-label="Визитка">
         <a href="card.html" aria-current="page">Главная</a>
+        <a href="#achievements">Достижения</a>
+        <a href="#technologies">Технологии</a>
+        <a href="#work">Работа в 1С</a>
         <a href="projects.html">Проекты</a>
         <a href="about.html">Обо мне</a>
       </nav>
@@ -61,7 +67,7 @@
       <button class="ticker-pause" type="button" aria-label="Пауза ленты" aria-pressed="false" title="Пауза ленты"></button>
     </div>
 
-    <section class="section shell achievements" id="achievements" aria-labelledby="achievements-title">
+    <section class="section shell achievements" id="achievements" aria-labelledby="achievements-title" tabindex="-1">
       <h2 id="achievements-title">Мои достижения</h2>
       <div class="achievement-list">
         <article>
@@ -102,7 +108,7 @@
       </div>
     </section>
 
-    <section class="section shell technologies" id="technologies" aria-labelledby="technologies-title">
+    <section class="section shell technologies" id="technologies" aria-labelledby="technologies-title" tabindex="-1">
       <h2 id="technologies-title">Технологии, которыми я владею</h2>
       <div class="technology-grid">
         <article>
@@ -150,7 +156,7 @@
       </div>
     </section>
 
-    <section class="section work shell" id="work" aria-labelledby="work-title">
+    <section class="section work shell" id="work" aria-labelledby="work-title" tabindex="-1">
       <h2 id="work-title">Что я делаю в 1С</h2>
       <section class="workflow" aria-labelledby="workflow-title">
         <div class="workflow-copy">

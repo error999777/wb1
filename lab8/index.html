@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список задач</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Список задач</h1>
+    <form class="input-section" id="taskForm">
+      <label class="visually-hidden" for="taskInput">Новая задача</label>
+      <input type="text" id="taskInput" placeholder="Введите задачу" required>
+      <button id="addTaskBtn" type="submit">Добавить</button>
+    </form>
+
+    <div class="filter-section">
+      <button id="filterAll" class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Все</button>
+      <button id="filterCompleted" class="filter-btn" type="button" data-filter="completed" aria-pressed="false">Выполненные</button>
+      <button id="filterUncompleted" class="filter-btn" type="button" data-filter="uncompleted" aria-pressed="false">Невыполненные</button>
+    </div>
+
+    <ul id="taskList" role="list"></ul>
+    <p id="emptyMessage" role="status">Задач пока нет.</p>
+    <p id="storageMessage" role="status" hidden></p>
+  </main>
+</body>
+</html>
