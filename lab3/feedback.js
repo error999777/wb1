@@ -2,12 +2,7 @@ const feedbackForm = document.getElementById('feedback-form');
 const feedbackButton = feedbackForm.querySelector('button[type="submit"]');
 const feedbackStatus = document.getElementById('feedback-status');
 const feedbackText = document.getElementById('feedback-text');
-const feedbackEndpoint = feedbackForm.dataset.endpoint;
-
-if (feedbackEndpoint) {
-  feedbackButton.disabled = false;
-  feedbackStatus.textContent = '';
-}
+const feedbackEndpoint = feedbackForm.action;
 
 feedbackText.addEventListener('input', function () {
   feedbackText.setCustomValidity('');
@@ -15,7 +10,7 @@ feedbackText.addEventListener('input', function () {
 
 feedbackForm.addEventListener('submit', async function (event) {
   event.preventDefault();
-  if (!feedbackEndpoint || feedbackButton.disabled) return;
+  if (feedbackButton.disabled) return;
 
   const message = feedbackText.value.trim();
   if (!message) {

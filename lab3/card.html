@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="card.css?v=13">
   <script src="navigation.js?v=2" defer></script>
   <script src="card.js?v=8" defer></script>
-  <script src="feedback.js?v=1" defer></script>
+  <script src="feedback.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -243,7 +243,7 @@
         <h2 id="feedback-title">Обратная связь</h2>
         <p>Расскажи, что понравилось на сайте и что можно улучшить. Буду рад твоему мнению.</p>
       </div>
-      <form class="example feedback-form" id="feedback-form" method="post" data-endpoint="">
+      <form class="example feedback-form" id="feedback-form" method="post" action="https://forminit.com/f/34jjqmlp2uz">
         <div class="fields">
           <div class="field">
             <label for="feedback-name">Имя (по желанию)</label>
@@ -260,8 +260,8 @@
         </div>
         <p class="feedback-note">Отправленные отзывы доступны владельцу сайта через Forminit.</p>
         <div class="feedback-actions">
-          <button class="action" type="submit" disabled>Отправить отзыв</button>
-          <p id="feedback-status" role="status">Приём отзывов пока не подключён.</p>
+          <button class="action" type="submit">Отправить отзыв</button>
+          <p id="feedback-status" role="status"></p>
         </div>
       </form>
     </section>
