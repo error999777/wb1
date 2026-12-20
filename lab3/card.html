@@ -6,9 +6,10 @@
   <meta name="description" content="Тимофей Ковалёв, программист 1С. Конфигурации, отчёты и документы.">
   <meta name="theme-color" content="#120f18">
   <title>Тимофей Ковалёв | Программист 1С</title>
-  <link rel="stylesheet" href="card.css?v=12">
+  <link rel="stylesheet" href="card.css?v=13">
   <script src="navigation.js?v=2" defer></script>
   <script src="card.js?v=8" defer></script>
+  <script src="feedback.js?v=1" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">К содержанию</a>
@@ -25,6 +26,7 @@
         <a href="#work">Работа в 1С</a>
         <a href="projects.html">Проекты</a>
         <a href="about.html">Обо мне</a>
+        <a href="#feedback">Обратная связь</a>
       </nav>
     </div>
   </header>
@@ -234,6 +236,34 @@
           </form>
         </section>
       </div>
+    </section>
+
+    <section class="section shell feedback" id="feedback" aria-labelledby="feedback-title" tabindex="-1">
+      <div class="feedback-copy">
+        <h2 id="feedback-title">Обратная связь</h2>
+        <p>Расскажи, что понравилось на сайте и что можно улучшить. Буду рад твоему мнению.</p>
+      </div>
+      <form class="example feedback-form" id="feedback-form" method="post" data-endpoint="">
+        <div class="fields">
+          <div class="field">
+            <label for="feedback-name">Имя (по желанию)</label>
+            <input id="feedback-name" name="fi-sender-fullName" type="text" autocomplete="name" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="feedback-email">Почта (по желанию)</label>
+            <input id="feedback-email" name="fi-sender-email" type="email" autocomplete="email" maxlength="254">
+          </div>
+        </div>
+        <div class="field">
+          <label for="feedback-text">Отзыв</label>
+          <textarea id="feedback-text" name="fi-text-feedback" rows="5" maxlength="2000" required></textarea>
+        </div>
+        <p class="feedback-note">Отправленные отзывы доступны владельцу сайта через Forminit.</p>
+        <div class="feedback-actions">
+          <button class="action" type="submit" disabled>Отправить отзыв</button>
+          <p id="feedback-status" role="status">Приём отзывов пока не подключён.</p>
+        </div>
+      </form>
     </section>
   </main>
 

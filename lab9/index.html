@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторная работа №9. Асинхронность в JS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <section>
+      <h2>Последовательное выполнение трёх задач</h2>
+      <button type="button" id="runTasks">Запустить</button>
+      <ol>
+        <li>Загрузка данных <span id="taskOne">Ожидает</span></li>
+        <li>Обработка данных <span id="taskTwo">Ожидает</span></li>
+        <li>Сохранение данных <span id="taskThree">Ожидает</span></li>
+      </ol>
+      <p id="tasksStatus" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Получение постов</h2>
+      <button type="button" id="loadPosts">Загрузить посты</button>
+      <p id="postsStatus" role="status"></p>
+      <ol id="postList"></ol>
+    </section>
+
+    <section>
+      <h2>Текущий курс валют</h2>
+      <button type="button" id="loadRates">Загрузить курс</button>
+      <p id="ratesStatus" role="status"></p>
+      <ul id="ratesList"></ul>
+    </section>
+  </main>
+</body>
+</html>
