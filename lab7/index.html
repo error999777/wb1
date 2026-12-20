@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Лабораторная работа №7. Простые скрипты. Вариант 9</title>
+  <title>Лабораторная работа №7. Простые скрипты</title>
   <style>
     body {
       max-width: 820px;
@@ -12,127 +12,371 @@
       line-height: 1.5;
     }
 
-    ol {
-      padding-left: 26px;
+    h1 { font-size: 1.7rem; margin-bottom: 12px; }
+
+    section {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid #ddd;
     }
 
-    li + li {
-      margin-top: 14px;
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 1.1rem;
-    }
-
-    p {
-      margin: 5px 0;
-    }
+    h2 { margin: 0 0 14px; font-size: 1.4rem; }
+    h3 { margin: 0; font-size: 1.1rem; }
+    ol { padding-left: 26px; }
+    li + li { margin-top: 14px; }
+    p { margin: 5px 0; }
 
     code {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
 
-    button {
+    select, button {
       max-width: 100%;
       min-height: 32px;
       font: inherit;
       cursor: pointer;
     }
+
+    select { margin-left: 8px; }
   </style>
 </head>
 <body>
   <main>
-    <h1>Вариант 9</h1>
-    <ol>
-      <li>
-        <h2>Проверка на отрицательное число</h2>
-        <p><code>isNegative(-4)</code> возвращает <code id="negative-result"></code>.</p>
-      </li>
-      <li>
-        <h2>Удаление пробелов по краям строки</h2>
-        <p><code>trimSpaces("  Привет  ")</code> возвращает <code id="trim-result"></code>.</p>
-      </li>
-      <li>
-        <h2>Логическое «И НЕ»</h2>
-        <p><code>andNot(true, false)</code> возвращает <code id="and-not-result"></code>.</p>
-        <p>Результат <code>true</code>, если первое значение истинно, а второе ложно.</p>
-      </li>
-      <li>
-        <h2>Проверка значения свойства</h2>
-        <p><code>isValueEqual({ age: 19 }, "age", 19)</code> возвращает <code id="property-result"></code>.</p>
-      </li>
-      <li>
-        <h2>Поиск элемента в массиве</h2>
-        <p><code>contains([2, 4, 6], 4)</code> возвращает <code id="contains-result"></code>.</p>
-      </li>
-      <li>
-        <h2>Чётные числа через <code>forEach</code></h2>
-        <p><code>logEven([1, 2, 3, 4, 5, 0, -2])</code></p>
-        <button id="log-even" type="button" hidden>Вывести чётные числа в консоль</button>
-        <p id="console-status" role="status"></p>
-      </li>
-      <li>
-        <h2>Квадраты чисел через <code>map</code></h2>
-        <p><code>squareNumbers([-2, 0, 3])</code> возвращает <code id="squares-result"></code>.</p>
-      </li>
-    </ol>
-
+    <h1>Лабораторная работа №7</h1>
+    <label for="variant-select">Вариант</label>
+    <select id="variant-select" autocomplete="off">
+      <option value="all">Все варианты</option>
+    </select>
+    <div id="variants"></div>
+    <noscript>Включите JavaScript для просмотра решений.</noscript>
   </main>
 
   <script>
+    // Числа
+    function sumThree(a, b, c) {
+      return a + b + c;
+    }
+
     function isNegative(num) {
       return num < 0;
+    }
+
+    function multiply(a, b) {
+      return a * b;
+    }
+
+    function isInteger(num) {
+      return Number.isInteger(num);
+    }
+
+    function percentage(total, percent) {
+      return total * percent / 100;
+    }
+
+    // Строки
+    function lastChar(str) {
+      return str.slice(-1);
+    }
+
+    function toLower(str) {
+      return str.toLowerCase();
+    }
+
+    function contains(value, element) {
+      return value.includes(element);
+    }
+
+    function repeatTwice(str) {
+      return str.repeat(2);
     }
 
     function trimSpaces(str) {
       return str.trim();
     }
 
+    // Булевы значения
     function andNot(a, b) {
       return a && !b;
     }
 
+    function isTrue(value) {
+      return value === true;
+    }
+
+    function isSame(a, b) {
+      return a === b;
+    }
+
+    function xor(a, b) {
+      return a !== b;
+    }
+
+    function toggle(value) {
+      return !value;
+    }
+
+    // Объекты
+    function hasKey(obj, key) {
+      return Object.hasOwn(obj, key);
+    }
+
+    function getKeys(obj) {
+      return Object.keys(obj).join(', ');
+    }
+
+    function isEqual(obj1, obj2) {
+      const keys = Object.keys(obj1);
+      return keys.length === Object.keys(obj2).length && keys.every(function (key) {
+        return hasKey(obj2, key) && obj1[key] === obj2[key];
+      });
+    }
+
+    function removeKey(obj, key) {
+      delete obj[key];
+      return obj;
+    }
+
     function isValueEqual(obj, key, value) {
-      return Object.hasOwn(obj, key) && obj[key] === value;
+      return hasKey(obj, key) && obj[key] === value;
     }
 
-    function contains(array, element) {
-      return array.includes(element);
+    // Массивы. Функция contains подходит также для массивов.
+    function createArray(start, end) {
+      const array = [];
+      for (let i = start; i <= end; i++) {
+        array.push(i);
+      }
+      return array;
     }
 
-    function logEven(array) {
+    function getLength(array) {
+      return array.length;
+    }
+
+    function addToEnd(array, element) {
+      array.push(element);
+      return array;
+    }
+
+    function getLastElement(array) {
+      return array[array.length - 1];
+    }
+
+    // forEach. По умолчанию print выводит значения в консоль.
+    function logElements(array, print = console.log) {
+      array.forEach(function (element) {
+        print(element);
+      });
+    }
+
+    function sumArray(array) {
+      let sum = 0;
+      array.forEach(function (number) {
+        sum += number;
+      });
+      return sum;
+    }
+
+    function toUpperCase(array, print = console.log) {
+      array.forEach(function (str) {
+        print(str.toUpperCase());
+      });
+    }
+
+    function countNegatives(array) {
+      let count = 0;
+      array.forEach(function (number) {
+        if (number < 0) {
+          count++;
+        }
+      });
+      return count;
+    }
+
+    function logEven(array, print = console.log) {
       array.forEach(function (number) {
         if (number % 2 === 0) {
-          console.log(number);
+          print(number);
         }
       });
     }
 
+    // map
     function squareNumbers(array) {
       return array.map(function (number) {
         return number * number;
       });
     }
 
-    function showResult(id, result) {
-      document.getElementById(id).textContent = JSON.stringify(result);
+    function doubleElements(array) {
+      return array.map(function (number) {
+        return number * 2;
+      });
     }
 
-    showResult('negative-result', isNegative(-4));
-    showResult('trim-result', trimSpaces('  Привет  '));
-    showResult('and-not-result', andNot(true, false));
-    showResult('property-result', isValueEqual({ age: 19 }, 'age', 19));
-    showResult('contains-result', contains([2, 4, 6], 4));
-    showResult('squares-result', squareNumbers([-2, 0, 3]));
+    function getFirstLetters(array) {
+      return array.map(function (str) {
+        return str.charAt(0);
+      });
+    }
 
-    const logButton = document.getElementById('log-even');
-    logButton.addEventListener('click', function () {
-      logEven([1, 2, 3, 4, 5, 0, -2]);
-      document.getElementById('console-status').textContent = 'Чётные числа выведены в консоль.';
+    function addPrefix(array, prefix) {
+      return array.map(function (str) {
+        return prefix + str;
+      });
+    }
+
+    function numbersToStrings(array) {
+      return array.map(function (number) {
+        return String(number);
+      });
+    }
+
+    // Задачи расположены в том же порядке, что и в методичке.
+    const tasks = [
+      [
+        { title: 'Сложение трёх чисел', solve: sumThree, args: [2, 3, 4] },
+        { title: 'Проверка на отрицательное число', solve: isNegative, args: [-4] },
+        { title: 'Умножение чисел', solve: multiply, args: [6, 7] },
+        { title: 'Определение целого числа', solve: isInteger, args: [5.2] },
+        { title: 'Подсчёт процента', solve: percentage, args: [200, 15] }
+      ],
+      [
+        { title: 'Последний символ строки', solve: lastChar, args: ['Привет'] },
+        { title: 'Преобразование строки в нижний регистр', solve: toLower, args: ['ПРИВЕТ'] },
+        { title: 'Проверка вхождения подстроки', solve: contains, args: ['JavaScript', 'Script'] },
+        { title: 'Удвоение строки', solve: repeatTwice, args: ['Привет'] },
+        { title: 'Удаление пробелов с начала и конца строки', solve: trimSpaces, args: ['  Привет  '] }
+      ],
+      [
+        { title: 'Логическое «И НЕ»', solve: andNot, args: [true, false] },
+        { title: 'Проверка значения', solve: isTrue, args: [1] },
+        { title: 'Сравнение двух логических значений', solve: isSame, args: [false, false] },
+        { title: 'Логическое исключающее «ИЛИ»', solve: xor, args: [true, false] },
+        { title: 'Обратное значение', solve: toggle, args: [true] }
+      ],
+      [
+        { title: 'Проверка существования свойства', solve: hasKey, args: [{ name: 'Анна', age: 19 }, 'age'] },
+        { title: 'Получение всех ключей объекта', solve: getKeys, args: [{ name: 'Анна', age: 19 }] },
+        { title: 'Сравнение двух объектов', solve: isEqual, args: [{ name: 'Анна', age: 19 }, { age: 19, name: 'Анна' }] },
+        { title: 'Удаление свойства из объекта', solve: removeKey, args: [{ name: 'Анна', age: 19 }, 'age'] },
+        { title: 'Проверка значения свойства', solve: isValueEqual, args: [{ age: 19 }, 'age', 19] }
+      ],
+      [
+        { title: 'Создание массива из чисел', solve: createArray, args: [2, 6] },
+        { title: 'Проверка элемента в массиве', solve: contains, args: [[2, 4, 6], 4] },
+        { title: 'Длина массива', solve: getLength, args: [[10, 20, 30]] },
+        { title: 'Добавление элемента в конец массива', solve: addToEnd, args: [[1, 2, 3], 4] },
+        { title: 'Получение последнего элемента массива', solve: getLastElement, args: [[10, 20, 30]] }
+      ],
+      [
+        { title: 'Вывод всех элементов массива через forEach', solve: logElements, args: [[1, 2, 3]], consoleOutput: true },
+        { title: 'Сумма чисел массива через forEach', solve: sumArray, args: [[2, 4, 6]] },
+        { title: 'Преобразование строк в верхний регистр через forEach', solve: toUpperCase, args: [['привет', 'мир']], consoleOutput: true },
+        { title: 'Подсчёт количества отрицательных чисел через forEach', solve: countNegatives, args: [[-3, 2, -1, 0]] },
+        { title: 'Проверка чётных чисел через forEach', solve: logEven, args: [[1, 2, 3, 4, 5, 0, -2]], consoleOutput: true }
+      ],
+      [
+        { title: 'Квадраты чисел через map', solve: squareNumbers, args: [[-2, 0, 3]] },
+        { title: 'Удвоение элементов массива через map', solve: doubleElements, args: [[2, 4, 6]] },
+        { title: 'Извлечение первых букв строк через map', solve: getFirstLetters, args: [['кот', 'собака', 'дом']] },
+        { title: 'Добавление префикса к строкам через map', solve: addPrefix, args: [['кот', 'пёс'], 'мой '] },
+        { title: 'Приведение чисел к строкам через map', solve: numbersToStrings, args: [[1, 2, 3]] }
+      ]
+    ];
+
+    // Таблица вариантов из методички.
+    const variants = [
+      [5, 3, 1, 4, 3, 2, 4],
+      [3, 5, 3, 1, 5, 5, 2],
+      [4, 2, 5, 2, 1, 1, 3],
+      [2, 4, 4, 5, 4, 4, 1],
+      [1, 1, 2, 3, 2, 3, 5],
+      [5, 3, 5, 2, 3, 1, 4],
+      [3, 2, 4, 1, 5, 2, 2],
+      [4, 4, 3, 3, 1, 4, 3],
+      [2, 5, 1, 5, 2, 5, 1],
+      [1, 1, 2, 4, 4, 3, 5],
+      [5, 3, 4, 2, 3, 2, 3],
+      [4, 2, 3, 1, 5, 5, 4],
+      [3, 4, 1, 5, 1, 4, 2],
+      [2, 5, 5, 3, 2, 1, 5],
+      [1, 1, 2, 4, 4, 3, 1]
+    ];
+
+    const variantSelect = document.getElementById('variant-select');
+    const container = document.getElementById('variants');
+
+    function showTask(task, list) {
+      const item = document.createElement('li');
+      const title = document.createElement('h3');
+      title.textContent = task.title;
+      item.append(title);
+
+      const example = document.createElement('p');
+      const call = document.createElement('code');
+      const args = task.args.map(function (value) {
+        return JSON.stringify(value);
+      });
+      call.textContent = task.solve.name + '(' + args.join(', ') + ')';
+      example.append(call);
+
+      const result = document.createElement('code');
+      if (task.consoleOutput) {
+        const output = [];
+        task.solve(...structuredClone(task.args), function (value) {
+          output.push(value);
+        });
+        result.textContent = output.map(function (value) {
+          return JSON.stringify(value);
+        }).join(', ');
+        example.append(' выводит по одному ', result);
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Вывести в консоль';
+        const status = document.createElement('p');
+        status.setAttribute('role', 'status');
+        button.addEventListener('click', function () {
+          task.solve(...structuredClone(task.args));
+          status.textContent = 'Значения выведены в консоль.';
+        });
+        item.append(example, button, status);
+      } else {
+        result.textContent = JSON.stringify(task.solve(...structuredClone(task.args)));
+        example.append(' возвращает ', result);
+        item.append(example);
+      }
+      list.append(item);
+    }
+
+    variants.forEach(function (numbers, index) {
+      const number = index + 1;
+      const option = document.createElement('option');
+      option.value = number;
+      option.textContent = 'Вариант №' + number;
+      variantSelect.append(option);
+
+      const section = document.createElement('section');
+      section.dataset.variant = number;
+      const heading = document.createElement('h2');
+      heading.textContent = 'Вариант №' + number;
+      const list = document.createElement('ol');
+
+      numbers.forEach(function (taskNumber, group) {
+        showTask(tasks[group][taskNumber - 1], list);
+      });
+
+      section.append(heading, list);
+      container.append(section);
     });
-    logButton.hidden = false;
+
+    variantSelect.addEventListener('change', function () {
+      for (const section of container.children) {
+        section.hidden = variantSelect.value !== 'all' && section.dataset.variant !== variantSelect.value;
+      }
+    });
   </script>
 </body>
 </html>
